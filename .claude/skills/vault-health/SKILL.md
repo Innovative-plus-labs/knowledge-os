@@ -90,6 +90,27 @@ Action to suggest: "Fill the receipt — every idea needs to be traceable."
 
 ---
 
+### Diagnostic 8: The Agent Artifact Audit
+
+**Question:** Are agents leaving unregistered or unreviewed files behind?
+
+Check `OS/Agent_Artifacts_Manifest.md` for:
+- Rows with `status: needs-review` older than 14 days
+- Any file tagged `#agent-artifact` in the vault that has no row in the manifest (unregistered)
+- Any `#paul-artifact`, `#seed-artifact`, or `#nanobot-artifact` files in unexpected locations (outside `Workbench/`, `Maps/Tools/`, or `.claude/`)
+
+Also scan for these common agent clutter patterns:
+- `PLANNING.md` files outside `Workbench/` or project folders
+- `apps/` directories at vault root or random locations
+- Empty or stub `SKILL.md` files in `.claude/skills/`
+- Auto-cloned repos with no corresponding manifest entry
+
+Report: list of unregistered artifacts + needs-review backlog older than 14 days.
+
+Action to suggest: "Review these artifacts — adopt (keep + tag `#adopted`) or quarantine (tag `#quarantine`, delete after 7 days)."
+
+---
+
 ### Diagnostic 7: The Output Feedback Check
 
 **Question:** Is anything that moved from `Content/` to published coming back as signal?
@@ -118,6 +139,7 @@ Action to suggest: "Add a results field to posted content — did it land? What 
 | Tag Fragmentation | 🟡 / 🔴 | N unregistered tags |
 | Provenance Breaks | 🟢 / 🟡 | N missing receipts |
 | Output Feedback | 🟡 / 🔴 | N published without results |
+| Agent Artifact Audit | 🟡 / 🔴 | N unregistered / N stale needs-review |
 
 **Overall:** 🟢 Healthy / 🟡 Needs Attention / 🔴 Action Required
 
