@@ -1,0 +1,44 @@
+# Obsidian cache and workspace
+.obsidian/workspace
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.obsidian/plugins/
+.obsidian/themes/
+.obsidian/snippets/
+
+# Keep vault config (optional — remove if you want clean install for everyone)
+# .obsidian/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Sensitive files — never commit
+Core/about-me.md
+Core/voice.md
+Core/positioning.md
+Core/decisions.md
+Inbox/_OS — Session Handoff.md
+00_Now/Pickup.md
+
+# Session logs (personal)
+OS/Sessions/*.md
+OS/Vault_Health_*.md
+
+# Processed content (personal)
+Ideas/*.md
+Projects/**/*.md
+Content/**/*.md
+Portfolio/**/*.md
+Vault/**/*.md
+Research/**/*.md
+Learning/**/*.md
+Brainstorming/**/*.md
+Parking_Lot/**/*.md
+Maps/**/*.md
+
+# Keep: all governance and OS files
+!**/_OS*.md
+!Tags/Glossary.md
+!OS/Sessions/Sessions_Log.md
+!CHANGELOG.md
