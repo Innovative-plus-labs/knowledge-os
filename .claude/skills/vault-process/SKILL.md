@@ -60,7 +60,37 @@ For each classified item:
 
 ---
 
-## Step 5: Build Output Files
+## Step 5: Fire vault-log Events (BATCH)
+
+After classifying and enriching all notes, fire all events in a single batch write to `OS/Event_Log.md`:
+
+For each note classified:
+```
+/vault-log NOTE_CLASSIFIED "[source]" "[destination]"
+```
+
+For each new idea note created:
+```
+/vault-log IDEA_SEEDED "[[Idea_Title]]"
+```
+
+For each new tag added to Glossary.md:
+```
+/vault-log TAG_ADDED "#[tag] → [category]"
+```
+
+**Batch format** — write all lines in one append to `OS/Event_Log.md`:
+```
+YYYY-MM-DD HH:MM | NOTE_CLASSIFIED | Inbox/raw_note.md → Ideas/New_Idea.md | vault-process
+YYYY-MM-DD HH:MM | IDEA_SEEDED | [[New_Idea]] | vault-process
+YYYY-MM-DD HH:MM | NOTE_CLASSIFIED | Inbox/raw_tool.md → Vault/Tools/Tool.md | vault-process
+```
+
+One write. Never N separate writes for N events.
+
+---
+
+## Step 6: Build Output Files
 
 After processing all notes:
 
@@ -74,7 +104,7 @@ After processing all notes:
 
 ---
 
-## Step 6: Move Processed Files
+## Step 7: Move Processed Files
 
 After user approves the output:
 Move each processed source file from `Inbox/Random_Notes/` to `Inbox/Random_Notes/Archive/`.
@@ -82,7 +112,7 @@ Update `graduated_to:` field in the archived file pointing to its destination no
 
 ---
 
-## Step 7: Integration Pass (MANDATORY — NEVER SKIP)
+## Step 8: Integration Pass (MANDATORY — NEVER SKIP)
 
 Run `/integrate-knowledge` after processing.
 

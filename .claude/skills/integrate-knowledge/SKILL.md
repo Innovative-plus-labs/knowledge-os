@@ -98,6 +98,15 @@ OR [Nothing newly unlocked.]
 
 Append the integration pass to `OS/Sessions/Sessions_Log.md` as a sub-entry under the current session.
 
+Then fire vault-log events for any status changes identified:
+
+- If an idea was updated from seed → growing: `/vault-log IDEA_GREW "[[Idea_Title]]"`
+- If an idea reached evergreen status: `/vault-log IDEA_EVERGREEN "[[Idea_Title]]"`
+- If a task was closed during synthesis: `/vault-log TASK_DONE "[task description]"`
+- If a decision was reached: `/vault-log DECISION_MADE "[summary]" "[reason]"`
+
+Batch these into one append to `OS/Event_Log.md` — same format as vault-process batching.
+
 Ask the user: "Do you want to act on any of these now?"
 
 ---

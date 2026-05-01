@@ -95,6 +95,22 @@ If any vault files were created or modified this session, add an entry:
 
 ---
 
+## Step 5.5: Fire vault-log SESSION_SAVED
+
+After updating Sessions_Log.md and before confirming, fire the SESSION_SAVED event:
+
+```
+/vault-log SESSION_SAVED "[session_id]" "[session title]"
+```
+
+This triggers:
+1. `OS/Sessions/_Index.md` — add row for this session (or update `continued@HH:MM` on parent)
+2. `updated:` date on `Inbox/_OS — Session Handoff.md`
+3. Append to `OS/Event_Log.md`: `SESSION_SAVED | [session_id] | [title] | save-session`
+4. Append to `CHANGELOG.md` if any vault files were changed this session
+
+---
+
 ## Step 6: Confirm
 
 Tell the user:
